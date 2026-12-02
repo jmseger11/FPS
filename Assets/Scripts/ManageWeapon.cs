@@ -228,7 +228,7 @@ public class ManageWeapons : MonoBehaviour
         GameObject userInfoObj = GameObject.Find("userInfo");
         if (userInfoObj != null)
         {
-            userInfoObj.GetComponent<TextMeshProUGUI>().text = weaponName[currentWeapon] + " (" + ammos[currentWeapon] + ")";
+            userInfoObj.GetComponent<TextMeshProUGUI>().text = weaponName[currentWeapon] + " (" + ammos[currentWeapon] + "/" + maxAmmos[currentWeapon] + ")";
         }
 
         if (gunAmmoText != null)
