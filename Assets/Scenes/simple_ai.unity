@@ -5003,6 +5003,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 61049544}
     m_Modifications:
+    - target: {fileID: 1054883809829048167, guid: b8e19d57e12e8bf4f87323647bf78c2f, type: 3}
+      propertyPath: m_Options.m_Options.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1054883809829048167, guid: b8e19d57e12e8bf4f87323647bf78c2f, type: 3}
+      propertyPath: m_Options.m_Options.Array.data[2].m_Text
+      value: FSM
+      objectReference: {fileID: 0}
+    - target: {fileID: 1054883809829048167, guid: b8e19d57e12e8bf4f87323647bf78c2f, type: 3}
+      propertyPath: m_Options.m_Options.Array.data[2].m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1054883809829048167, guid: b8e19d57e12e8bf4f87323647bf78c2f, type: 3}
+      propertyPath: m_Options.m_Options.Array.data[2].m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1054883809829048167, guid: b8e19d57e12e8bf4f87323647bf78c2f, type: 3}
+      propertyPath: m_Options.m_Options.Array.data[2].m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1054883809829048167, guid: b8e19d57e12e8bf4f87323647bf78c2f, type: 3}
+      propertyPath: m_Options.m_Options.Array.data[2].m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2711645614036222085, guid: b8e19d57e12e8bf4f87323647bf78c2f, type: 3}
       propertyPath: m_Name
       value: SceneDropdown

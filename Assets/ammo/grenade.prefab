@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 3223581966597664384}
   - component: {fileID: 861231429323987982}
   - component: {fileID: 5261510344793790662}
+  - component: {fileID: -6985202862192150027}
   m_Layer: 0
   m_Name: grenade
   m_TagString: Untagged
@@ -148,11 +149,28 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6402380775168699245}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 60c211d32d3bd1345a3cb7158ffae0ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Grenade
+  grenadeTimer: 0
+  grenadeTimerStatrted: 0
+  grenadeTimerLimit: 0
+  grenadeExplode: 0
+  explosion: {fileID: 8366576267368073674, guid: 75e4613a013cb424fa4e500bf8c8f20e, type: 3}
+--- !u!114 &-6985202862192150027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6402380775168699245}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b9f8977a6de5844e952b269ee88a1d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Grenade2
   grenadeTimer: 0
   grenadeTimerStatrted: 0
   grenadeTimerLimit: 0

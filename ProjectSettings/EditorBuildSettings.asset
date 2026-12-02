@@ -11,4 +11,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/training_camp.unity
     guid: 0ad2d4f9fda4c3343a171fbd63c7f8bf
+  - enabled: 1
+    path: Assets/Scenes/FSM.unity
+    guid: 2a828489427c32e43a580feab78ad137
   m_configObjects: {}
