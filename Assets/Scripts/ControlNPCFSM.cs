@@ -12,6 +12,7 @@ public class ControlNPCFSM : MonoBehaviour
     private string objectInSight;
     private float distance;
     private GameObject gun;
+    private bool hasAttackedThisCycle = false;
 
     public Vector3 direction;
     public bool isInTheFieldOfView;
@@ -59,39 +60,27 @@ public class ControlNPCFSM : MonoBehaviour
         ray.direction = transform.forward;
         info = anim.GetCurrentAnimatorStateInfo(0);
 
-        /*
-        objectInSight = "";
-        Debug.DrawRay(ray.origin, ray.direction * 100, Color.red);
-
-        if (Physics.Raycast(ray.origin, ray.direction * 100, out hit))
-        {
-            objectInSight = hit.collider.gameObject.tag;
-            print("Object in Sight " + objectInSight);
-
-            if (objectInSight == "Player")
-            {
-                anim.SetBool("canSeePlayer", true);
-                print("Just saw the Player");
-            }
-        }
-        */
-
         if (info.IsName("IDLE"))
         {
             agent.isStopped = true;
+            hasAttackedThisCycle = false;
             print("We are in the IDLE state");
         }
         else if (info.IsName("ATTACK_CLOSE_RANGE"))
         {
             agent.isStopped = true;
-            if (info.normalizedTime % 1.0 >= .98)
+            float cycleProgress = info.normalizedTime % 1.0f;
+            if (cycleProgress < 0.5f) hasAttackedThisCycle = false;
+            if (cycleProgress >= 0.98f && !hasAttackedThisCycle)
             {
+                hasAttackedThisCycle = true;
                 GameObject.Find("FPSController").GetComponent<ManagePlayerHealth>().decreaseHealth(5);
             }
         }
         else if (info.IsName("HIT"))
         {
             agent.isStopped = true;
+            hasAttackedThisCycle = false;
         }
         else if (info.IsName("SHOOT"))
         {
@@ -99,8 +88,12 @@ public class ControlNPCFSM : MonoBehaviour
             if (anim.IsInTransition(0) && anim.GetNextAnimatorStateInfo(0).IsName("FOLLOW_PLAYER")) gun.SetActive(false);
             else gun.SetActive(true);
             transform.LookAt(GameObject.Find("playerMiddle").transform);
-            if (info.normalizedTime % 1.0 >= .98)
+
+            float cycleProgress = info.normalizedTime % 1.0f;
+            if (cycleProgress < 0.5f) hasAttackedThisCycle = false;
+            if (cycleProgress >= 0.98f && !hasAttackedThisCycle)
             {
+                hasAttackedThisCycle = true;
                 GameObject.Find("FPSController").GetComponent<ManagePlayerHealth>().decreaseHealth(5);
             }
         }
@@ -113,6 +106,7 @@ public class ControlNPCFSM : MonoBehaviour
         {
             agent.destination = GameObject.Find("playerMiddle").transform.position;
             agent.isStopped = false;
+            hasAttackedThisCycle = false;
             print("We are in the FOLLOW_PLAYER state");
         }
     }

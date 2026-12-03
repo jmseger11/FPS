@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using System.Collections;
 using TMPro;
 using UnityStandardAssets.Characters.FirstPerson;
@@ -14,6 +15,7 @@ public class ManageWeapons2 : MonoBehaviour
     private bool timerStarted;
     private bool canShoot = true;
     private int currentWeapon;
+    private int score = 0;
 
     private bool[] hasWeapon;
     private int[] ammos;
@@ -43,6 +45,7 @@ public class ManageWeapons2 : MonoBehaviour
     void Start()
     {
         playersCamera = GetComponent<Camera>();
+        score = 0;
 
         ammos = new int[3];
         hasWeapon = new bool[3];
@@ -139,7 +142,7 @@ public class ManageWeapons2 : MonoBehaviour
                 ammos[currentWeapon]--;
                 GameObject launcher = GameObject.Find("launcher");
                 GameObject grenadeF = (GameObject)(Instantiate(grenade, launcher.transform.position, Quaternion.identity));
-                grenadeF.GetComponent<Rigidbody>().AddForce(launcher.transform.forward * 50);
+                grenadeF.GetComponent<Rigidbody>().AddForce(launcher.transform.forward * 25);
                 canShoot = false;
                 timer = 0.0f;
                 timerStarted = true;
@@ -178,7 +181,7 @@ public class ManageWeapons2 : MonoBehaviour
         SetPauseState(!isPaused);
     }
 
-    private void SetPauseState(bool paused)
+    public void SetPauseState(bool paused)
     {
         isPaused = paused;
         Time.timeScale = isPaused ? 0f : 1f;
@@ -222,12 +225,24 @@ public class ManageWeapons2 : MonoBehaviour
         UpdateHUD();
     }
 
-    private void UpdateHUD()
+    public void ResetScore()
+    {
+        score = 0;
+        UpdateHUD();
+    }
+
+    public void UpdateHUD()
     {
         GameObject userInfoObj = GameObject.Find("userInfo");
         if (userInfoObj != null)
         {
             userInfoObj.GetComponent<TextMeshProUGUI>().text = weaponName[currentWeapon] + " (" + ammos[currentWeapon] + "/" + maxAmmos[currentWeapon] + ")";
+        }
+
+        GameObject scoreInfoObj = GameObject.Find("scoreInfo");
+        if (scoreInfoObj != null)
+        {
+            scoreInfoObj.GetComponent<TextMeshProUGUI>().text = "Spheres: " + score + "/10";
         }
 
         if (gunAmmoText != null)
@@ -262,6 +277,19 @@ public class ManageWeapons2 : MonoBehaviour
         {
             GameObject.Find("FPSController").GetComponent<ManagePlayerHealth>().increaseHealth(50);
             Destroy(hit.collider.gameObject);
+            return;
+        }
+        else if (pickupTag == "pick_me")
+        {
+            Destroy(hit.collider.gameObject);
+            score++;
+            UpdateHUD();
+            if (score >= 10)
+            {
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
+                SceneManager.LoadScene("winScene");
+            }
             return;
         }
 
