@@ -26,4 +26,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/winScene.unity
     guid: eb393fbd7b65d67499db8dd689d815e8
+  - enabled: 1
+    path: Assets/Scenes/offmesh.unity
+    guid: f245033e0a0bc454daffbd27bf1bdc14
+  - enabled: 1
+    path: Assets/Scenes/paths.unity
+    guid: ccc94ce4862d833469bfe133e67ba9b9
   m_configObjects: {}

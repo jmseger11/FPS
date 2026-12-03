@@ -25,6 +25,13 @@ public class SceneSwitcher : MonoBehaviour
     public void OnSceneSelected(int index)
     {
         Time.timeScale = 1f;
+
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null)
+        {
+            Destroy(player);
+        }
+
         string selectedScene = sceneDropdown.options[index].text;
         SceneManager.LoadScene(selectedScene);
     }

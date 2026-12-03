@@ -47,6 +47,11 @@ public class ManageWeapons2 : MonoBehaviour
         playersCamera = GetComponent<Camera>();
         score = 0;
 
+        if (pausePanel == null)
+        {
+            pausePanel = GameObject.Find("PausePanel");
+        }
+
         ammos = new int[3];
         hasWeapon = new bool[3];
         baseMaxAmmos = new int[3];

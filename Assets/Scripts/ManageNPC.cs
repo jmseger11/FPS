@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.SceneManagement;
 
 public class ManageNPC : MonoBehaviour
 {
@@ -32,5 +33,15 @@ public class ManageNPC : MonoBehaviour
     void Update()
     {
         if (health <= 0) Destroy();
+
+        GameObject player = GameObject.FindWithTag("Player");
+        if (player != null)
+        {
+            float distance = Vector3.Distance(transform.position, player.transform.position);
+            if (distance < 1.5f)
+            {
+                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            }
+        }
     }
 }
