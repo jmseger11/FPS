@@ -10,6 +10,8 @@ TagManager:
   - ammo_automatic_gun
   - ammo_grenade
   - health_pack
+  - BC
+  - healthPack
   layers:
   - Default
   - TransparentFX
