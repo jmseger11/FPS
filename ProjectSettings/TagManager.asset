@@ -12,6 +12,8 @@ TagManager:
   - health_pack
   - BC
   - healthPack
+  - teamMember
+  - team2
   layers:
   - Default
   - TransparentFX
